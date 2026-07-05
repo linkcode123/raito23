@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Results Dashboard</title>
+  <style>
+    :root {
+      --bg-1: #ffffff;
+      --bg-2: #f3f5fa;
+      --text-main: #1f2a37;
+      --text-soft: #6b7280;
+      --line: #e9edf4;
+      --accent-red: #ef4444;
+      --accent-red-soft: #fde8e8;
+      --score-red: #ef4444;
+      --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      --card-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+    }
+
+    body {
+      width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+
+    background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.85) 0 140px, transparent 150px),
+        radial-gradient(circle at 88% 15%, rgba(255,248,235,.7) 0 180px, transparent 190px),
+        radial-gradient(circle at 20% 90%, rgba(255,220,160,.35) 0 220px, transparent 230px),
+
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #fffaf4 25%,
+            #fff3e6 55%,
+            #ffe8cc 80%,
+            #ffddb3 100%
+        );
+    }
+
+    /* Fake browser top */
+    .browser-top {
+      height: 60px;
+      background: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .browser-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4b5563;
+    }
+
+    .address-bar {
+      flex: 1;
+      height: 38px;
+      border-radius: 999px;
+      background: #374151;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      color: #d1d5db;
+      font-size: 14px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .browser-icons {
+      display: flex;
+      gap: 12px;
+      color: #d1d5db;
+      font-size: 18px;
+    }
+
+    .page {
+      width:100%;
+    max-width:1820px;
+    margin:0 auto;
+    padding:8px 26px 40px;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      border-radius: 30px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .hero-left h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #152238;
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+    }
+
+    .hero-left p {
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .hero-right {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .info-pill {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #e6ebf3;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+      border-radius: 18px;
+      padding: 14px 18px;
+      min-width: 170px;
+    }
+
+    .info-pill .label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .info-pill .value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left h2 {
+      font-size: 22px;
+      color: #16243a;
+      margin-bottom: 4px;
+    }
+
+    .toolbar-left p {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-box {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid #e7ebf2;
+      border-radius: 16px;
+      padding: 10px 14px;
+      min-width: 150px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-box label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .filter-box select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      position: relative;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: var(--card-shadow);
+      border-radius: var(--radius-xl);
+      padding: 28px 28px 24px 34px;
+      min-height: 270px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .course-card:hover,
+    .course-card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+      outline: none;
+    }
+
+    .course-card::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 0;
+      width: 8px;
+      height: calc(100% - 36px);
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(180deg, #ff6b6b, #ef4444);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .course-title {
+      max-width: calc(100% - 140px);
+    }
+
+    .course-title .main {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1d304a;
+      line-height: 1.35;
+    }
+
+    .course-title .main span {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .status-badge {
+       display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-width: 120px;
+    max-width: 160px;
+
+    padding: 10px 20px;
+    border-radius: 999px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    flex: none;
+    }
+
+    .status-badge.passed {
+      background: #e8f8ef;
+      color: #22c55e;
+    }
+
+    .status-badge.studying {
+      background: #e8f0ff;
+      color: #2563eb;
+    }
+    .status-badge.not-passed {
+    background: linear-gradient(135deg, #ff6b6b, #ef4444);
+    color: #fff;
+    border: 1px solid #dc2626;
+    box-shadow: 0 4px 12px rgba(239,68,68,.35);
+}
+
+    .divider {
+      display: none;
+    }
+
+    .meta {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .meta-item .label {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .meta-item .value {
+      color: #334155;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-section {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-section .label {
+      color: var(--text-soft);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .score-section .score {
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--score-red);
+      letter-spacing: -1px;
+    }
+
+    .score-section .hint {
+      width: 100%;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .mark-detail-page {
+      display: none;
+      min-height: 100vh;
+      background: #f6f5fb;
+      color: #17263d;
+      padding-bottom: 120px;
+    }
+
+    .mark-detail-page.is-active {
+      display: block;
+    }
+
+    .app-header {
+      height: 120px;
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      align-items: end;
+      padding: 0 22px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    .back-button {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 46px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+    }
+
+    .app-header-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      padding-bottom: 6px;
+    }
+
+    .detail-content {
+      width: min(1680px, calc(100% - 56px));
+      margin: 34px auto 0;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+    }
+
+    .detail-summary-card,
+    .detail-table-card {
+      background: #fff;
+      border-radius: 34px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e3e7ef;
+      overflow: hidden;
+    }
+
+    .detail-summary-card {
+      position: sticky;
+      top: 24px;
+      padding: 38px 30px 30px;
+    }
+
+    .detail-summary-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 10px;
+      border-radius: 0 0 16px 16px;
+      background: var(--summary-color, #ef4444);
+    }
+
+    .detail-title {
+      font-size: 26px;
+      line-height: 1.3;
+      font-weight: 900;
+      color: #162842;
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .detail-meta-line {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .detail-meta-line .meta-item .label,
+    .detail-meta-line .meta-item .value {
+      display: block;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .detail-meta-line .meta-item .label {
+      margin: 0 0 6px;
+      color: #6b7280;
+    }
+
+    .detail-average {
+      display: grid;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .detail-average strong {
+      color: var(--summary-color, #ef4444);
+      font-size: 52px;
+    }
+
+    .detail-table-card {
+      padding: 34px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+    }
+
+    .marks-table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      color: #374151;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .marks-table th {
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: #fff;
+      text-align: left;
+      padding: 22px 24px;
+      font-size: 22px;
+      border-right: 2px solid #3B82F6;
+    }
+
+    .marks-table th:last-child {
+      border-right: 0;
+    }
+
+    .marks-table th:nth-child(1) {
+      width: 25%;
+    }
+
+    .marks-table th:nth-child(2) {
+      width: 25%;
+    }
+
+    .marks-table th:nth-child(3),
+    .marks-table th:nth-child(4) {
+      width: 16%;
+    }
+
+    .marks-table th:nth-child(5) {
+      width: 18%;
+    }
+
+    .marks-table td {
+      vertical-align: top;
+      padding: 20px 24px;
+      border-right: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      line-height: 1.22;
+      min-height: 82px;
+    }
+
+    .marks-table td:last-child {
+      border-right: 0;
+    }
+
+    .marks-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .marks-table .status-studying {
+      color: #2e8b57;
+      font-weight: 900;
+    }
+
+    .mark-input {
+      width: 100%;
+      max-width: 120px;
+      border: 1px solid #dbe1ea;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #17263d;
+      font: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      outline: none;
+      background: #fff;
+    }
+
+    .mark-input:focus {
+      border-color: #19304d;
+      box-shadow: 0 0 0 3px rgba(25, 48, 77, 0.12);
+    }
+
+    .mark-input.is-invalid {
+      border-color: #ef4444;
+      background: #fff5f5;
+    }
+
+    .computed-value {
+      font-weight: 900;
+      color: #17263d;
+    }
+
+    .computed-value.passed {
+      color: #16824a;
+    }
+
+    .computed-value.not-passed {
+      color: #dc4b4b;
+    }
+
+    .computed-value.studying {
+      color: #2563eb;
+    }
+    .course-card{
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 28px;
+    box-shadow:
+        0 12px 28px rgba(15,23,42,.08),
+        0 0 0 1px rgba(0,0,0,.05);
+    overflow: hidden;
+}
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(1680px, calc(100% - 56px));
+      height: 92px;
+      background: #19304d;
+      border-radius: 32px 32px 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+      box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.18);
+      z-index: 5;
+    }
+
+    .nav-item {
+      width: 96px;
+      height: 76px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      color: #9aa8b6;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .nav-item.active {
+      color: #f59e0b;
+      background: #3f454c;
+    }
+
+    @media (max-width: 1400px) {
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 16px;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-right {
+        justify-content: flex-start;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .course-title {
+        max-width: 100%;
+      }
+
+      .card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .status-badge {
+        align-self: flex-start;
+      }
+
+      .app-header {
+        height: 132px;
+        padding: 0 14px 26px;
+      }
+
+      .app-header-title {
+        font-size: 24px;
+      }
+
+      .detail-content {
+        width: calc(100% - 28px);
+        margin-top: 28px;
+        grid-template-columns: 1fr;
+      }
+
+      .detail-summary-card {
+        position: relative;
+        top: auto;
+        padding: 34px 20px 26px;
+        border-radius: 24px;
+      }
+
+      .detail-title {
+        font-size: 23px;
+      }
+
+      .detail-table-card {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .marks-table {
+        min-width: 620px;
+        font-size: 17px;
+      }
+
+      .marks-table th {
+        font-size: 18px;
+        padding: 18px 20px;
+      }
+
+      .marks-table td {
+        padding: 18px 20px;
+      }
+
+      .bottom-nav {
+        width: 100%;
+        height: 108px;
+      }
+    }
+    .failed-card::before{
+    background:linear-gradient(180deg,#ff6b6b,#ef4444);
+}
+
+.passed-card::before{
+    background:linear-gradient(180deg,#4ade80,#16a34a);
+}
+
+.failed-card .score{
+    color:#ef4444;
+}
+
+.passed-card .score{
+    color:#16a34a;
+}
+/* Notification */
+.notify-box{
+     position:relative;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.bell{
+    font-size:24px;
+    display:inline-block;
+    transform-origin:50% 0%;   /* điểm xoay ở đầu chuông */
+    animation:bellRing 2s ease-in-out infinite;
+}
+@keyframes bellRing{
+    0%,50%,100%{
+        transform:rotate(0deg);
+    }
+
+    55%{
+        transform:rotate(20deg);
+    }
+
+    60%{
+        transform:rotate(-20deg);
+    }
+
+    65%{
+        transform:rotate(16deg);
+    }
+
+    70%{
+        transform:rotate(-16deg);
+    }
+
+    75%{
+        transform:rotate(10deg);
+    }
+
+    80%{
+        transform:rotate(-10deg);
+    }
+
+    85%{
+        transform:rotate(5deg);
+    }
+
+    90%{
+        transform:rotate(0deg);
+    }
+}
+
+.notify-box{
+    position:relative;
+    width:52px;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:16px;
+    background:#fff;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+.badge{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+    background:#ff7a1a;
+    color:white;
+
+    font-size:12px;
+    font-weight:200;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+     box-shadow: 0 2px 8px rgba(255,122,26,.35);
+     animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{
+    0%,50%,100%{
+        transform: scale(1);
+    }
+    57%{
+        transform: scale(1.4);
+    }
+    67%{
+        transform: scale(1);
+    }
+}
+
+/* Language */
+.lang-box{
+    padding:0 20px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    font-weight:700;
+    color:#1e293b;
+
+    border-left:1px solid #e5e7eb;
+}
+
+.arrow{
+    font-size:10px;
+}
+
+/* User */
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding-left:20px;
+    border-left:1px solid #e5e7eb;
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+
+    background:
+      radial-gradient(circle at 50% 35%, #ffd6bf 18%, transparent 19%),
+      radial-gradient(circle at 50% 85%, #234b89 35%, transparent 36%),
+      white;
+
+    border:4px solid white;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.name{
+    font-size:18px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.id{
+    font-size:14px;
+    font-weight:600;
+    color:#64748b;
+}
+
+    .btn:hover {
+      opacity: 0.86;
+    }
+
+    .btn-material {
+      background: #f59e0b;
+    }
+
+    .btn-edunext {
+      background: #1d70c9;
+    }
+
+    .btn-meet {
+      background: #6b7280;
+    }
+
+    .note-section {
+      padding: 18px 24px;
+      background: #f8fbff;
+      border-top: 1px solid #d7e3f3;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .note-section h3 {
+      color: #174ea6;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .note-section ul {
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .portal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 20px;
+      }
+
+      .student-box {
+        text-align: left;
+      }
+
+      .container {
+        padding: 0 12px;
+      }
+
+      .toolbar {
+        align-items: flex-start;
+      }
+    }
+    .back-btn{
+    position: fixed;
+    top: 3px;
+    left: 6px;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+
+    background: linear-gradient(135deg, #ff9d2f 0%, #ff6b00 100%);
+    color: #ffffff;
+    text-decoration: none;
+
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    box-shadow:
+        0 8px 18px rgba(255,115,0,.30),
+        inset 0 2px 3px rgba(255,255,255,.35);
+
+    transition: all .25s ease;
+}
+
+.back-btn:hover{
+    transform: translateY(-2px) scale(1.04);
+
+    box-shadow:
+        0 12px 24px rgba(255,115,0,.40),
+        0 0 15px rgba(255,170,0,.25);
+}
+
+.back-btn:active{
+    transform: scale(.96);
+}
+
+/* Hình tròn chứa mũi tên */
+
+.back-icon{
+    width:15px;
+    height:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:#ffffff;
+
+    color:#ff7300;
+
+    font-size:15px;
+    font-weight:900;
+    line-height:1;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 2px 6px rgba(0,0,0,.12);
+}
+
+/* Chữ Back */
+
+.back-btn span:last-child{
+    font-size:15px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.2px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .back-btn{
+        top:2px;
+        left:4px;
+
+        padding:6px 10px;
+        font-size:10px;
+    }
+
+    .back-icon{
+        width:22px;
+        height:22px;
+        font-size:14px;
+    }
+
+    .back-btn span:last-child{
+        font-size:14px;
+    }
+
+}
+.lang-box{
+    height:52px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    border-left:1px solid #e5e7eb;
+}
+
+#languageSelect{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:700;
+    color:#1e293b;
+    cursor:pointer;
+}
+/* Thanh trên cùng */
+.topbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    margin-bottom:20px;
+}
+
+/* Bên trái (để trống) */
+.topbar-left{
+    flex:1;
+}
+
+/* Bên phải */
+.topbar-right{
+    margin-left:auto;     /* đẩy toàn bộ sang phải */
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:28px;
+}
+  </style>
+</head>
+<body>
+  <a href="dashboard.html" class="back-btn">
+    <span class="back-icon">←</span>
+    <span>Back</span>
+</a>
+</script>
+</button>
+  <div class="browser" id="dashboardPage">
+    <div class="page">
+      <header class="topbar">
+
+          <div class="topbar-left">
+              <!-- Logo hoặc để trống -->
+          </div>
+
+          <div class="topbar-right">
+
+              <div class="notify-box">
+                  <span class="bell">🔔</span>
+                  <span class="badge">3</span>
+              </div>
+
+              <div class="lang-box">
+                  <select id="languageSelect">
+                      <option value="en">EN</option>
+                      <option value="vi">VN</option>
+                  </select>
+              </div>
+
+              <div class="user-box">
+                  <div class="avatar"></div>
+
+                  <div class="user-info">
+                      <div class="name">Admin1</div>
+                      <div class="id">HE062026</div>
+                  </div>
+              </div>
+
+          </div>
+
+      </header>
+
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Academic Results Dashboard</h1>
+          <p>
+            Professional student portal interface with modern card layout, clean spacing,
+            glassmorphism effects, and premium university dashboard styling.
+          </p>
+        </div>
+
+        <div class="hero-right">
+          <div class="info-pill">
+            <div class="label">Semester</div>
+            <div class="value">Summer 2026</div>
+          </div>
+          <div class="info-pill">
+            <div class="label">Program</div>
+            <div class="value">Automotive Software</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-left">
+          <h2>Course Results Overview</h2>
+          <p>Full HD landscape dashboard view · Modern academic management system UI</p>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="filter-box">
+            <label>Year</label>
+            <select>
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+            </select>
+          </div>
+
+          <div class="filter-box">
+            <label>Semester</label>
+            <select>
+              <option>Summer 2026</option>
+              <option>Spring 2026</option>
+              <option>Fall 2025</option>
+            </select>
+          </div>
+
+          <div class="filter-box">
+            <label>Status</label>
+            <select>
+              <option>All Courses</option>
+              <option>Not Passed</option>
+              <option>Passed</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-grid" id="resultsGrid"></section>
+
+      <div class="footer-note">
+        Academic portal concept UI · Responsive desktop dashboard · Modern SaaS design
+      </div>
+    </div>
+  </div>
+
+  <section class="mark-detail-page" id="detailPage" aria-hidden="true">
+    <header class="app-header">
+      <button class="back-button" type="button" id="backButton" aria-label="Back to dashboard">‹</button>
+      <div class="app-header-title">Mark Details</div>
+      <div></div>
+    </header>
+
+    <main class="detail-content">
+      <article class="detail-summary-card">
+        <h2 class="detail-title" id="detailCourseTitle"></h2>
+        <div class="detail-meta-line">
+          <div class="status-badge" id="detailStatus"></div>
+          <div class="meta-item">
+            <span class="label">Class name:</span>
+            <span class="value" id="detailClassName"></span>
+          </div>
+        </div>
+        <div class="detail-average">
+          <span>Average:</span>
+          <strong id="detailAverage"></strong>
+        </div>
+      </article>
+
+      <article class="detail-table-card">
+        <div class="table-scroll">
+          <table class="marks-table">
+            <thead>
+              <tr>
+                <th>Grade category</th>
+                <th>Grade item</th>
+                <th>Weight</th>
+                <th>Value</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="marksTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <script>
+    const jpd113MarkGroups = [
+      {
+        category: "Tham gia giờ học tại giảng đường",
+        rows: [
+          { item: "Tham gia giờ học tại giảng đường", weight: 15, value: "", editable: true, countsInAverage: true, comment: "" },
+          { item: "Total", weight: 15, value: "", total: true, comment: "" }
+        ]
+      },
+      {
+        category: "Kiểm tra nhỏ (small test)",
+        rows: [
+          { item: "Small test 1", weight: 20, value: "", editable: true, countsInAverage: true, comment: "" },
+          { item: "Small test 2", weight: 20, value: "", editable: true, countsInAverage: true, comment: "" },
+          { item: "Total", weight: 40, value: "", total: true, comment: "" }
+        ]
+      },
+      {
+        category: "Thi cuối kỳ",
+        rows: [
+          { item: "Thi cuối kỳ: Từ vựng, ngữ pháp, chữ Hán", weight: 15, value: "", editable: true, countsInAverage: true, comment: "" },
+          { item: "Thi cuối kỳ: Nói", weight: 30, value: "", editable: true, countsInAverage: true, comment: "" },
+          { item: "Total", weight: 45, value: "", total: true, comment: "" }
+        ]
+      },
+      {
+        category: "Thi cuối kỳ Resit",
+        rows: [
+          { item: "Thi cuối kỳ: Từ vựng, ngữ pháp, chữ Hán Resit", weight: 15, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+          { item: "Thi cuối kỳ: Nói Resit", weight: 30, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+          { item: "Total", weight: 45, value: "", total: true, comment: "" }
+        ]
+      },
+      {
+        category: "Course total",
+        rows: [
+          { item: "Average", weight: "", value: "0.0", summary: "average", comment: "" },
+          { item: "Status", weight: "", value: "Studying", summary: "status", comment: "" }
+        ]
+      }
+    ];
+    const mad101MarkGroups = [
+{
+    category: "Programming Assignment",
+    rows: [
+        { item: "Programming Assignment", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 10, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Assignments/Exercises",
+    rows: [
+        { item: "Assignment/Exercise 1", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Assignment/Exercise 2", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Progress Test",
+    rows: [
+        { item: "Progress Test 1", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Progress Test 2", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Progress Test 3", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final Exam",
+    rows: [
+        { item: "Final Exam", weight: 40, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 40, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final Exam Resit",
+    rows: [
+        { item: "Final Exam Resit", weight: 40, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+        { item: "Total", weight: 40, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Course total",
+    rows: [
+        { item: "Average", weight: "", value: "0.0", summary: "average", comment: "" },
+        { item: "Status", weight: "", value: "Studying", summary: "status", comment: "" }
+    ]
+}
+];
+const osg202MarkGroups = [
+{
+    category: "Lab",
+    rows: [
+        { item: "Lab 1", weight: 5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 2", weight: 5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 3", weight: 5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 4", weight: 5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Presentation",
+    rows: [
+        { item: "Presentation", weight: 20, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Progress test",
+    rows: [
+        { item: "Progress test 1", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Progress test 2", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final exam",
+    rows: [
+        { item: "Final exam", weight: 40, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 40, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final exam Resit",
+    rows: [
+        { item: "Final exam Resit", weight: 40, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+        { item: "Total", weight: 40, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Course total",
+    rows: [
+        { item: "Average", weight: "", value: "0.0", summary: "average", comment: "" },
+        { item: "Status", weight: "", value: "Studying", summary: "status", comment: "" }
+    ]
+}
+];
+const pcp291MarkGroups = [
+{
+    category: "Lab",
+    rows: [
+        { item: "Lab 1", weight: 2, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 2", weight: 2, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 3", weight: 2, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 4", weight: 2, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 5", weight: 2, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 10, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Assignment",
+    rows: [
+        { item: "Assignment", weight: 15, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 15, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Progress test",
+    rows: [
+        { item: "Progress test 1", weight: 7.5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Progress test 2", weight: 7.5, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 15, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final exam",
+    rows: [
+        { item: "Final exam", weight: 30, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final exam Resit",
+    rows: [
+        { item: "Final exam Resit", weight: 30, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Practical Exam",
+    rows: [
+        { item: "Practical Exam", weight: 30, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Course total",
+    rows: [
+        { item: "Average", weight: "", value: "0.0", summary: "average", comment: "" },
+        { item: "Status", weight: "", value: "Studying", summary: "status", comment: "" }
+    ]
+}
+];
+const nwc204MarkGroups = [
+{
+    category: "Lab",
+    rows: [
+        { item: "Lab 1", weight: 6.7, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 2", weight: 6.7, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Lab 3", weight: 6.7, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Progress Test",
+    rows: [
+        { item: "Progress Test 1", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Progress Test 2", weight: 10, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 20, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Project",
+    rows: [
+        { item: "Project", weight: 30, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final Exam",
+    rows: [
+        { item: "Final Exam", weight: 30, value: "", editable: true, countsInAverage: true, comment: "" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Final Exam Resit",
+    rows: [
+        { item: "Final Exam Resit", weight: 30, value: "", editable: true, countsInAverage: false, comment: "Resit" },
+        { item: "Total", weight: 30, value: "", total: true, comment: "" }
+    ]
+},
+{
+    category: "Course total",
+    rows: [
+        { item: "Average", weight: "", value: "0.0", summary: "average", comment: "" },
+        { item: "Status", weight: "", value: "Studying", summary: "status", comment: "" }
+    ]
+}
+];
+
+    function cloneMarkGroups(values = {}) {
+      return baseMarkGroups.map(group => ({
+        category: group.category,
+        rows: group.rows.map(row => ({
+          ...row,
+          value: Object.prototype.hasOwnProperty.call(values, row.item) ? values[row.item] : row.value
+        }))
+      }));
+    }
+
+    const courses = [
+      {
+        code: "JPD113",
+        subject: "Elementary Japanese 1-A1.1",
+        className: "AS2101",
+        marks: structuredClone(jpd113MarkGroups)
+      },
+      {
+        code: "MAD101",
+        subject: "Discrete Mathematics",
+        className: "AS2101",
+        marks: structuredClone(mad101MarkGroups)
+      },
+      {
+        code: "OSG202",
+        subject: "Operating Systems",
+        className: "AS2101",
+        marks: structuredClone(osg202MarkGroups)
+      },
+      {
+        code: "PCP291",
+        subject: "C++ Programming",
+        className: "AS2101",
+        marks: structuredClone(pcp291MarkGroups)
+      },
+      {
+        code: "NWC204",
+        subject: "Computer Networking",
+        className: "AS2101",
+        marks: structuredClone(nwc204MarkGroups)
+      }
+    ];
+
+    const dashboardPage = document.getElementById("dashboardPage");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const detailPage = document.getElementById("detailPage");
+    const detailCourseTitle = document.getElementById("detailCourseTitle");
+    const detailStatus = document.getElementById("detailStatus");
+    const detailClassName = document.getElementById("detailClassName");
+    const detailAverage = document.getElementById("detailAverage");
+    const marksTableBody = document.getElementById("marksTableBody");
+    const backButton = document.getElementById("backButton");
+
+    function statusClass(status) {
+      return status.toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function formatWeight(weight) {
+      return weight === "" ? "" : `${Number(weight).toFixed(1)} %`;
+    }
+
+    function isValidMark(value) {
+      if (value === "") return true;
+      const numberValue = Number(value);
+      return Number.isFinite(numberValue) && numberValue >= 0 && numberValue <= 10;
+    }
+
+    function getRequiredRows(course) {
+      return course.marks.flatMap(group => group.rows).filter(row => row.countsInAverage);
+    }
+
+    function calculateWeightedAverage(rows) {
+      const totalWeight = rows.reduce((sum, row) => sum + row.weight, 0);
+      const weightedScore = rows.reduce((sum, row) => sum + Number(row.value) * row.weight, 0);
+      return totalWeight === 0 ? 0 : weightedScore / totalWeight;
+    }
+
+    function updateCourseTotals(course) {
+      const requiredRows = getRequiredRows(course);
+      const hasEnoughScores = requiredRows.every(row => row.value !== "" && isValidMark(row.value));
+      const average = hasEnoughScores ? calculateWeightedAverage(requiredRows) : 0;
+
+      course.average = average.toFixed(1);
+      course.status = hasEnoughScores ? (average >= 5 ? "Passed" : "Not Passed") : "Studying";
+
+      course.marks.forEach(group => {
+        const editableRows = group.rows.filter(row => row.editable && row.value !== "" && isValidMark(row.value));
+        const totalRow = group.rows.find(row => row.total);
+
+        if (totalRow) {
+          totalRow.value = editableRows.length ? calculateWeightedAverage(editableRows).toFixed(1) : "";
+        }
+      });
+
+      const averageRow = course.marks.flatMap(group => group.rows).find(row => row.summary === "average");
+      const statusRow = course.marks.flatMap(group => group.rows).find(row => row.summary === "status");
+
+      if (averageRow) averageRow.value = course.average;
+      if (statusRow) statusRow.value = course.status;
+    }
+
+    function createCard(course) {
+      const passed = parseFloat(course.average) >= 5;
+      return `
+         <article class="course-card ${passed ? "passed-card" : "failed-card"}"
+           data-course-code="${course.code}"
+           tabindex="0">
+    <div class="card-top">
+      <div class="course-title">
+        <div class="main">${course.code} <span>- ${course.subject}</span></div>
+      </div>
+      <div class="status-badge ${statusClass(course.status)}">${course.status}</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="meta">
+      <div class="meta-item">
+        <div class="label">Class name</div>
+        <div class="value">${course.className}</div>
+      </div>
+    </div>
+
+    <div class="score-section">
+      <div class="label">Average:</div>
+      <div class="score">${course.average}</div>
+      <div class="hint">Click course to view mark details</div>
+    </div>
+  </article>
+      `;
+    }
+
+    function renderCourseCards() {
+      courses.forEach(updateCourseTotals);
+      resultsGrid.innerHTML = courses.map(createCard).join("");
+
+      resultsGrid.querySelectorAll(".course-card").forEach(card => {
+        card.addEventListener("click", () => showMarkDetails(card.dataset.courseCode));
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            showMarkDetails(card.dataset.courseCode);
+          }
+        });
+      });
+    }
+
+    function renderMarkRows(course) {
+      return course.marks.map((group, groupIndex) => {
+        return group.rows.map((row, rowIndex) => `
+          <tr>
+            ${rowIndex === 0 ? `<td rowspan="${group.rows.length}">${group.category}</td>` : ""}
+            <td>${row.item}</td>
+            <td>${formatWeight(row.weight)}</td>
+            <td>
+              ${row.editable
+                ? `<input class="mark-input" type="number" min="0" max="10" step="0.1" value="${row.value}" data-group-index="${groupIndex}" data-row-index="${rowIndex}" aria-label="${row.item} value">`
+                : `<span class="computed-value ${row.summary === "status" ? statusClass(row.value) : ""}">${row.value || ""}</span>`
+              }
+            </td>
+            <td>${row.comment || ""}</td>
+          </tr>
+        `).join("");
+      }).join("");
+    }
+
+    function refreshDetailView(course) {
+      updateCourseTotals(course);
+      detailCourseTitle.textContent = `${course.code} - ${course.subject}`;
+      detailStatus.textContent = course.status;
+      detailStatus.className = `status-badge ${statusClass(course.status)}`;
+      detailClassName.textContent = course.className;
+      detailAverage.textContent = course.average;
+      const summaryCard = document.querySelector(".detail-summary-card");
+
+if (parseFloat(course.average) >= 5) {
+    summaryCard.style.setProperty("--summary-color", "#16a34a"); // xanh lá
+} else {
+    summaryCard.style.setProperty("--summary-color", "#ef4444"); // đỏ
+}
+      marksTableBody.innerHTML = renderMarkRows(course);
+
+      marksTableBody.querySelectorAll(".mark-input").forEach(input => {
+        input.addEventListener("input", event => {
+          const value = event.target.value.trim();
+          const groupIndex = Number(event.target.dataset.groupIndex);
+          const rowIndex = Number(event.target.dataset.rowIndex);
+
+          if (!isValidMark(value)) {
+            event.target.classList.add("is-invalid");
+            return;
+          }
+
+          event.target.classList.remove("is-invalid");
+          course.marks[groupIndex].rows[rowIndex].value = value;
+          refreshDetailView(course);
+          renderCourseCards();
+
+          const nextInput = marksTableBody.querySelector(`[data-group-index="${groupIndex}"][data-row-index="${rowIndex}"]`);
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+          }
+        });
+      });
+    }
+
+    function showMarkDetails(courseCode) {
+      const course = courses.find(item => item.code === courseCode);
+      if (!course) return;
+
+      document.querySelector(".back-btn").style.display = "none";
+
+      refreshDetailView(course);
+      dashboardPage.style.display = "none";
+      detailPage.classList.add("is-active");
+      detailPage.setAttribute("aria-hidden", "false");
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function hideMarkDetails() {
+      detailPage.classList.remove("is-active");
+      detailPage.setAttribute("aria-hidden", "true");
+      dashboardPage.style.display = "";
+      document.querySelector(".back-btn").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    backButton.addEventListener("click", hideMarkDetails);
+    renderCourseCards();
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate My Lecturer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #ff6b00;
+      --orange-soft: #fff1e8;
+      --navy: #0b132b;
+      --text: #121a33;
+      --muted: #7d8799;
+      --line: #e9edf5;
+      --bg: #f8fafd;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(11, 19, 43, 0.08);
+      --shadow-soft: 0 12px 34px rgba(11, 19, 43, 0.06);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 107, 0, 0.06), transparent 28%),
+        radial-gradient(circle at top right, rgba(11, 19, 43, 0.05), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: min(1500px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Decorative background icons */
+    .decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .decor span {
+      position: absolute;
+      font-size: 58px;
+      opacity: 0.08;
+      color: var(--navy);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .decor span:nth-child(1) { top: 140px; left: 95px; }
+    .decor span:nth-child(2) { top: 205px; left: 310px; animation-delay: 1s; }
+    .decor span:nth-child(3) { top: 130px; right: 210px; animation-delay: 1.6s; }
+    .decor span:nth-child(4) { top: 250px; right: 90px; animation-delay: 2.2s; }
+    .decor span:nth-child(5) { top: 330px; left: 520px; color: var(--orange); animation-delay: 2.8s; }
+    .decor span:nth-child(6) { top: 520px; left: 180px; animation-delay: 3.4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-top: 12px;
+      height: 140px;
+      padding: 0 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:10px;
+    }
+
+    .logo {
+      width:60px;
+    height:60px;
+    border-radius:50%;
+    background:linear-gradient(145deg,#ff7a1a,#ff6b00);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:900;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      line-height: 1;
+      color: var(--navy);
+      letter-spacing: -0.04em;
+      margin:0;
+    }
+
+    .brand p {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7d8799;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .login-btn {
+      border: none;
+      background: var(--navy);
+      color: white;
+      padding: 17px 28px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(11, 19, 43, 0.22);
+      transition: 0.25s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 42px rgba(11, 19, 43, 0.28);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 82px 0 28px;
+    }
+
+    .hero h2 {
+      font-size: clamp(48px, 5.5vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .hero h2 span {
+      display: block;
+      color: var(--orange);
+      text-shadow: 0 12px 28px rgba(255, 107, 0, 0.18);
+    }
+
+    .hero-subtitle {
+      margin: 22px auto 0;
+      max-width: 700px;
+      color: #697386;
+      font-size: 19px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      color: #a0a9b8;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Search */
+    .search-panel {
+      position: relative;
+      z-index: 5;
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(223, 230, 241, 0.9);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 14px;
+    }
+
+    .search-box,
+    .select-box {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 0 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .search-box input::placeholder {
+      color: #b8c0cf;
+    }
+
+    .select-box select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .icon {
+      color: var(--navy);
+      opacity: 0.7;
+      font-size: 22px;
+    }
+
+    .campus-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: white;
+      color: #687385;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .tab.active,
+    .tab:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+      box-shadow: 0 12px 26px rgba(255, 107, 0, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      margin-top: 28px;
+      padding-bottom: 70px;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .side-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(230, 235, 244, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 26px;
+    }
+
+    .side-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .benefit {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .benefit:last-child {
+      margin-bottom: 0;
+    }
+
+    .benefit-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .benefit b,
+    .stat b {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .benefit p,
+    .stat p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #eef5ff;
+      color: #2563eb;
+    }
+
+    .stat:nth-child(3) .stat-icon {
+      background: #fff1e8;
+      color: var(--orange);
+    }
+
+    .stat:nth-child(4) .stat-icon {
+      background: #ebfff2;
+      color: #16a34a;
+    }
+
+    /* Cards */
+    .lecturer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .lecturer-card {
+      min-height: 190px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(230, 235, 244, 0.95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      position: relative;
+      transition: 0.28s ease;
+      overflow: hidden;
+    }
+
+    .lecturer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 107, 0, 0.08), transparent 34%);
+      opacity: 0;
+      transition: 0.28s;
+    }
+
+    .lecturer-card:hover,
+    .lecturer-card.featured {
+      border-color: var(--orange);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 54px rgba(255, 107, 0, 0.13);
+    }
+
+    .lecturer-card:hover::before,
+    .lecturer-card.featured::before {
+      opacity: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .featured .badge {
+      background: var(--orange);
+    }
+
+    .rating {
+      position: absolute;
+      top: 25px;
+      right: 24px;
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .lecturer-card h3 {
+      margin-top: 16px;
+      font-size: 25px;
+      color: var(--navy);
+      letter-spacing: -0.05em;
+    }
+
+    .department {
+      margin-top: 8px;
+      color: #8792a6;
+      font-size: 13px;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #f2f5f9;
+      color: #566174;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      color: #8d98aa;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .arrow {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      background: white;
+      transition: 0.25s;
+    }
+
+    .lecturer-card:hover .arrow,
+    .featured .arrow {
+      color: var(--orange);
+      border-color: rgba(255, 107, 0, 0.35);
+      background: var(--orange-soft);
+    }
+
+    .features-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(230, 235, 244, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .feature {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature:last-child {
+      border-right: none;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--orange-soft);
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .feature:nth-child(2) .feature-icon {
+      background: #eef5ff;
+      color: #2563eb;
+    }
+
+    .feature:nth-child(3) .feature-icon {
+      background: #ecfff3;
+      color: #16a34a;
+    }
+
+    .feature:nth-child(4) .feature-icon {
+      background: #f4eeff;
+      color: #7c3aed;
+    }
+
+    .feature b {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      color: var(--muted);
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--line);
+    }
+
+    @media (max-width: 1180px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .lecturer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        width: min(100% - 28px, 1500px);
+      }
+
+      .navbar {
+        height: auto;
+        padding: 20px;
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+      }
+
+      .nav-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .lecturer-grid,
+      .features-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .features-strip {
+        display: block;
+      }
+
+      .feature {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+    }
+    /* Notification */
+.notify-box{
+     position:relative;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.bell{
+    font-size:24px;
+    display:inline-block;
+    transform-origin:50% 0%;   /* điểm xoay ở đầu chuông */
+    animation:bellRing 2s ease-in-out infinite;
+}
+@keyframes bellRing{
+    0%,50%,100%{
+        transform:rotate(0deg);
+    }
+
+    55%{
+        transform:rotate(20deg);
+    }
+
+    60%{
+        transform:rotate(-20deg);
+    }
+
+    65%{
+        transform:rotate(16deg);
+    }
+
+    70%{
+        transform:rotate(-16deg);
+    }
+
+    75%{
+        transform:rotate(10deg);
+    }
+
+    80%{
+        transform:rotate(-10deg);
+    }
+
+    85%{
+        transform:rotate(5deg);
+    }
+
+    90%{
+        transform:rotate(0deg);
+    }
+}
+
+
+
+.notify-badge{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+
+    width:24px;
+    height:24px;
+
+    border-radius:50%;
+    background:#ff7a1a;
+    color:white;
+
+    font-size:13px;
+    font-weight:700;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{
+    0%,50%,100%{
+        transform: scale(1);
+    }
+    57%{
+        transform: scale(1.4);
+    }
+    67%{
+        transform: scale(1);
+    }
+}
+
+/* Language */
+.lang-box{
+    padding:0 20px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    font-weight:700;
+    color:#1e293b;
+
+    border-left:1px solid #e5e7eb;
+}
+
+.arrow{
+    font-size:10px;
+}
+
+/* User */
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding-left:20px;
+    border-left:1px solid #e5e7eb;
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+
+    background:
+      radial-gradient(circle at 50% 35%, #ffd6bf 18%, transparent 19%),
+      radial-gradient(circle at 50% 85%, #234b89 35%, transparent 36%),
+      white;
+
+    border:4px solid white;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.name{
+    font-size:18px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.id{
+    font-size:14px;
+    font-weight:600;
+    color:#64748b;
+}
+
+    .btn:hover {
+      opacity: 0.86;
+    }
+
+    .btn-material {
+      background: #f59e0b;
+    }
+
+    .btn-edunext {
+      background: #1d70c9;
+    }
+
+    .btn-meet {
+      background: #6b7280;
+    }
+
+    .note-section {
+      padding: 18px 24px;
+      background: #f8fbff;
+      border-top: 1px solid #d7e3f3;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .note-section h3 {
+      color: #174ea6;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .note-section ul {
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .portal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 20px;
+      }
+
+      .student-box {
+        text-align: left;
+      }
+
+      .container {
+        padding: 0 12px;
+      }
+
+      .toolbar {
+        align-items: flex-start;
+      }
+    }
+    .back-btn{
+    position: fixed;
+    top: 60px;
+    left: 80px;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+
+    background: linear-gradient(135deg, #ff9d2f 0%, #ff6b00 100%);
+    color: #ffffff;
+    text-decoration: none;
+
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    box-shadow:
+        0 8px 18px rgba(255,115,0,.30),
+        inset 0 2px 3px rgba(255,255,255,.35);
+
+    transition: all .25s ease;
+}
+
+.back-btn:hover{
+    transform: translateY(-2px) scale(1.04);
+
+    box-shadow:
+        0 12px 24px rgba(255,115,0,.40),
+        0 0 15px rgba(255,170,0,.25);
+}
+
+.back-btn:active{
+    transform: scale(.96);
+}
+
+/* Hình tròn chứa mũi tên */
+
+.back-icon{
+    width:30px;
+    height:30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:#ffffff;
+
+    color:#ff7300;
+
+    font-size:15px;
+    font-weight:900;
+    line-height:1;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 2px 6px rgba(0,0,0,.12);
+}
+
+/* Chữ Back */
+
+.back-btn span:last-child{
+    font-size:20px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.2px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .back-btn{
+        top:50px;
+        left:60px;
+
+        padding:6px 10px;
+        font-size:10px;
+    }
+
+    .back-icon{
+        width:22px;
+        height:22px;
+        font-size:14px;
+    }
+
+    .back-btn span:last-child{
+        font-size:14px;
+    }
+
+}
+.lang-box{
+    height:52px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    border-left:1px solid #e5e7eb;
+}
+
+#languageSelect{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:700;
+    color:#1e293b;
+    cursor:pointer;
+}
+.topbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    margin-bottom:20px;
+}
+
+/* Bên trái (để trống) */
+.topbar-left{
+    flex:1;
+}
+
+/* Bên phải */
+.topbar-right{
+    margin-left:auto;     /* đẩy toàn bộ sang phải */
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:28px;
+}
+  </style>
+</head>
+
+<body>
+    <a href="dashboard.html" class="back-btn">
+    <span class="back-icon">←</span>
+    <span>Back</span>
+</a>
+</script>
+</button>
+  <div class="decor">
+    <span>📖</span>
+    <span>⚛</span>
+    <span>🎓</span>
+    <span>💡</span>
+    <span>✏️</span>
+    <span>📐</span>
+  </div>
+
+  <main class="page">
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo">FFTI</div>
+        <div>
+          <h1>Feedback For The Instructor</h1>
+          <p>Ý Kiến giảng Dạy</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+
+      <div class="notify-box">
+          <span class="bell">🔔</span>
+          <span class="notify-badge">3</span>
+      </div>
+
+      <div class="lang-box">
+    <select id="languageSelect">
+        <option value="en">EN</option>
+        <option value="vi">VN</option>
+    </select>
+</div>
+
+      <div class="user-box">
+          <div class="avatar"></div>
+
+          <div class="user-info">
+              <div class="name">Admin1</div>
+              <div class="id">HE062026</div>
+          </div>
+      </div>
+
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>
+        Ý Kiến giảng Dạy
+        <span>ライト University</span>
+      </h2>
+
+      <p class="hero-subtitle">
+        Nền tảng chia sẻ trải nghiệm học tập, đánh giá giảng viên và giúp sinh viên
+        ライト University có lựa chọn học tập tốt hơn.
+      </p>
+
+      <p class="hero-note">
+        🛡 Nội dung đánh giá được đăng ẩn danh và chỉ phản ánh quan điểm cá nhân của sinh viên.
+        Chúng tôi khuyến khích sự tôn trọng và văn minh trong mọi đánh giá.
+      </p>
+    </section>
+
+    <section class="search-panel">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="icon">⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm theo tên hoặc mã giảng viên..." />
+        </label>
+
+        <label class="select-box">
+          <span class="icon">⌯</span>
+          <select id="departmentSelect">
+            <option value="all">Bộ môn (Tất cả)</option>
+            <option value="CÔNG NGHỆ THÔNG TIN">Công nghệ thông tin</option>
+            <option value="NGÔN NGỮ">Ngôn ngữ</option>
+            <option value="QUẢN TRỊ KINH DOANH">Quản trị kinh doanh</option>
+            <option value="CÔNG NGHỆ TRUYỀN THÔNG">Công nghệ truyền thông</option>
+            <option value="KHÁC">Khác</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="campus-tabs" id="campusTabs">
+        <button class="tab active" data-campus="Hà Nội">▥ Hà Nội</button>
+        <button class="tab" data-campus="TP.HCM">▥ TP.HCM</button>
+        <button class="tab" data-campus="Đà Nẵng">▥ Đà Nẵng</button>
+        <button class="tab" data-campus="Cần Thơ">▥ Cần Thơ</button>
+        <button class="tab" data-campus="Quy Nhơn">▥ Quy Nhơn</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>Tại sao chọn FFTI?</h3>
+
+          <div class="benefit">
+            <div class="benefit-icon">☆</div>
+            <div>
+              <b>Đánh giá chân thực</b>
+              <p>Chia sẻ trải nghiệm học tập thực tế</p>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">♙</div>
+            <div>
+              <b>Thông tin giảng viên</b>
+              <p>Xem hồ sơ, môn giảng và đánh giá chi tiết</p>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">♕</div>
+            <div>
+              <b>Bảng xếp hạng</b>
+              <p>Top giảng viên được yêu thích nhất</p>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">◇</div>
+            <div>
+              <b>Cộng đồng văn minh</b>
+              <p>Môi trường đánh giá lành mạnh, tôn trọng</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Thống kê nền tảng</h3>
+
+          <div class="stat">
+            <div class="stat-icon">☰</div>
+            <div>
+              <b>12,548</b>
+              <p>Đánh giá</p>
+            </div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-icon">♙</div>
+            <div>
+              <b>2,134</b>
+              <p>Giảng viên</p>
+            </div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-icon">☘</div>
+            <div>
+              <b>18,732</b>
+              <p>Sinh viên tham gia</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="lecturer-grid" id="lecturerGrid"></div>
+
+        <div class="features-strip">
+          <div class="feature">
+            <div class="feature-icon">★</div>
+            <div>
+              <b>Đánh giá & xếp hạng</b>
+              <p>Hệ thống sao 5.0 và nhận xét chi tiết từ sinh viên</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">♙</div>
+            <div>
+              <b>Hồ sơ giảng viên</b>
+              <p>Xem thông tin, môn giảng và phản hồi của giảng viên</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">⌕</div>
+            <div>
+              <b>Tìm kiếm thông minh</b>
+              <p>Lọc theo bộ môn, campus và môn học dễ dàng</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">↻</div>
+            <div>
+              <b>Cập nhật liên tục</b>
+              <p>Dữ liệu được cập nhật mỗi ngày, đảm bảo thông tin mới nhất</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const lecturers = [
+      {
+        code: "TUANNT84",
+        campus: "Hà Nội",
+        department: "CÔNG NGHỆ THÔNG TIN",
+        tags: ["NWC204", "+4"],
+        reviews: 10,
+        rating: 4.9,
+        //featured: true
+      },
+      {
+        code: "AnhNV64",
+        campus: "Hà Nội",
+        department: "KHÁC",
+        tags: ["MAD101", "MAE101", "MAS202"],
+        reviews: 10,
+        rating: 4.9,
+        //featured: true
+      },
+      {
+        code: "NganNTT",
+        campus: "Hà Nội",
+        department: "NGÔN NGỮ",
+        tags: ["JPD", "JPD113", "JPD123", "+4"],
+        reviews: 10,
+        rating: 4.9,
+      },
+      {
+        code: "TanNN24",
+        campus: "Hà Nội",
+        department: "CÔNG NGHỆ THÔNG TIN",
+        tags: ["PCP291", "+4"],
+        reviews: 10,
+        rating: 4.8,
+      },
+      {
+        code: "CauPD",
+        campus: "Hà Nội",
+        department: "CÔNG NGHỆ THÔNG TIN",
+        tags: ["OSG202","+5"],
+        reviews: 10,
+        rating: 4.9,
+      },
+      {
+        code: "HoaPTT8",
+        campus: "Hà Nội",
+        department: "NGÔN NGỮ",
+        tags: ["JPD", "JPD113", "JPD123", "+2"],
+        reviews: 9,
+        rating: 4.1
+      },
+      {
+        code: "NGAVV",
+        campus: "Hà Nội",
+        department: "CÔNG NGHỆ TRUYỀN THÔNG",
+        tags: ["SDP201", "MUL101"],
+        reviews: 9,
+        rating: 4.0
+      },
+      {
+        code: "LONGNV78",
+        campus: "Hà Nội",
+        department: "NGÔN NGỮ",
+        tags: ["JP", "JPD113", "JPD123"],
+        reviews: 8,
+        rating: 4.7
+      },
+      {
+        code: "THOMLTH2",
+        campus: "Hà Nội",
+        department: "KHÁC",
+        tags: ["MAD101", "MAE101", "MAS202"],
+        reviews: 8,
+        rating: 4.2
+      }
+    ];
+
+    const grid = document.getElementById("lecturerGrid");
+    const searchInput = document.getElementById("searchInput");
+    const departmentSelect = document.getElementById("departmentSelect");
+    const tabs = document.querySelectorAll(".tab");
+
+    let activeCampus = "Hà Nội";
+
+    function renderLecturers() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const department = departmentSelect.value;
+
+      const filtered = lecturers.filter(item => {
+        const matchCampus = item.campus === activeCampus;
+        const matchDepartment = department === "all" || item.department === department;
+        const matchKeyword =
+          item.code.toLowerCase().includes(keyword) ||
+          item.department.toLowerCase().includes(keyword) ||
+          item.tags.join(" ").toLowerCase().includes(keyword);
+
+        return matchCampus && matchDepartment && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty">
+            Không tìm thấy giảng viên phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="lecturer-card ${item.featured ? "featured" : ""}">
+          <span class="badge">${item.campus.toUpperCase()}</span>
+          <span class="rating">★ ${item.rating}</span>
+
+          <h3>${item.code}</h3>
+          <p class="department">${item.department}</p>
+
+          <div class="chips">
+            ${item.tags.map(tag => `<span class="chip">${tag}</span>`).join("")}
+          </div>
+
+          <div class="card-bottom">
+            <span>♙ ${item.reviews} REVIEWS</span>
+            <span class="arrow">→</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderLecturers);
+    departmentSelect.addEventListener("change", renderLecturers);
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCampus = tab.dataset.campus;
+        renderLecturers();
+      });
+    });
+
+    renderLecturers();
+  </script>
+</body>
+</html>
+

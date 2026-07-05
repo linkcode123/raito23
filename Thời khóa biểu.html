@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Academic Portal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #eef4fb;
+      color: #1f2937;
+    }
+
+    .browser-frame {
+      width: 100%;
+      min-height: 100vh;
+      background: #f5f8fc;
+    }
+
+    .top-browser {
+      height: 42px;
+      background: #202124;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      color: #fff;
+    }
+
+    .browser-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #5f6368;
+    }
+
+    .address-bar {
+      flex: 1;
+      height: 28px;
+      border-radius: 16px;
+      background: #303134;
+      color: #cfd3d7;
+      display: flex;
+      align-items: center;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    .portal-header {
+      background: linear-gradient(135deg,#fff7ed 0%, #fed7aa 50%,#fdba74 100%);
+      border-bottom:1px solid #fdba74;
+      color: white;
+      padding: 18px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .portal-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color:#000000;
+    }
+
+    .portal-title p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 4px;
+      color:#6b7280;
+    }
+
+    .student-box {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .student-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .container {
+      max-width: 1780px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(37, 99, 235, 0.12);
+      overflow: hidden;
+      border: 1px solid #dbe7f6;
+    }
+
+    .toolbar {
+      padding: 18px 22px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d7e3f3;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #174ea6;
+    }
+
+    select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #b8cce8;
+      background: #f8fbff;
+      color: #1f2937;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .toolbar-right {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .green { background: #22c55e; }
+    .red { background: #ef4444; }
+    .orange { background: #f59e0b; }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1380px;
+      table-layout: fixed;
+    }
+
+    thead th {
+      background: #5f8fd8;
+      color: white;
+      padding: 13px 8px;
+      text-align: center;
+      font-size: 15px;
+      border-right: 1px solid rgba(255,255,255,0.35);
+    }
+
+    thead th:first-child {
+      width: 110px;
+      background: #3f73c7;
+    }
+
+    tbody th {
+      background: #f7fbff;
+      color: #475569;
+      font-weight: 600;
+      border-right: 1px solid #e2ebf7;
+      border-bottom: 1px solid #e5edf7;
+      padding: 12px 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    td {
+      height: 105px;
+      vertical-align: top;
+      border-right: 1px solid #e5edf7;
+      border-bottom: 1px solid #e5edf7;
+      padding: 9px;
+      background: #fff;
+    }
+
+    td.empty {
+      color: #94a3b8;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 18px;
+      background: #fbfdff;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border: 1px solid #c9dcf5;
+      border-left: 5px solid #2f80ed;
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 86px;
+      box-shadow: 0 4px 10px rgba(30, 64, 175, 0.08);
+      transition: 0.2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(30, 64, 175, 0.16);
+    }
+
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .course-code {
+      font-weight: 700;
+      color: #1557a7;
+      font-size: 16px;
+    }
+
+    .room {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .attended {
+      background: #22c55e;
+    }
+
+    .not-yet {
+      background: #ef4444;
+    }
+
+    .time {
+      display: inline-block;
+      background: #e8f2ff;
+      color: #1457a8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 9px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .topbar-right{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:20px;
+    padding:15px 30px;
+}
+
+/* Notification */
+.notify-box{
+     position:relative;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.bell{
+    font-size:24px;
+    display:inline-block;
+    transform-origin:50% 0%;   /* điểm xoay ở đầu chuông */
+    animation:bellRing 2s ease-in-out infinite;
+}
+@keyframes bellRing{
+    0%,50%,100%{
+        transform:rotate(0deg);
+    }
+
+    55%{
+        transform:rotate(20deg);
+    }
+
+    60%{
+        transform:rotate(-20deg);
+    }
+
+    65%{
+        transform:rotate(16deg);
+    }
+
+    70%{
+        transform:rotate(-16deg);
+    }
+
+    75%{
+        transform:rotate(10deg);
+    }
+
+    80%{
+        transform:rotate(-10deg);
+    }
+
+    85%{
+        transform:rotate(5deg);
+    }
+
+    90%{
+        transform:rotate(0deg);
+    }
+}
+
+.badge{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+
+    width:24px;
+    height:24px;
+
+    border-radius:50%;
+    background:#ff7a1a;
+    color:white;
+
+    font-size:13px;
+    font-weight:200;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{
+    0%,50%,100%{
+        transform: scale(1);
+    }
+    57%{
+        transform: scale(1.4);
+    }
+    67%{
+        transform: scale(1);
+    }
+}
+/* Language */
+.lang-box{
+    padding:0 20px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    font-weight:700;
+    color:#1e293b;
+
+    border-left:1px solid #e5e7eb;
+}
+
+.arrow{
+    font-size:10px;
+}
+
+/* User */
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding-left:20px;
+    border-left:1px solid #e5e7eb;
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+
+    background:
+      radial-gradient(circle at 50% 35%, #ffd6bf 18%, transparent 19%),
+      radial-gradient(circle at 50% 85%, #234b89 35%, transparent 36%),
+      white;
+
+    border:4px solid white;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.name{
+    font-size:18px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.id{
+    font-size:14px;
+    font-weight:600;
+    color:#64748b;
+}
+
+    .btn:hover {
+      opacity: 0.86;
+    }
+
+    .btn-material {
+      background: #f59e0b;
+    }
+
+    .btn-edunext {
+      background: #1d70c9;
+    }
+
+    .btn-meet {
+      background: #6b7280;
+    }
+
+    .note-section {
+      padding: 18px 24px;
+      background: #f8fbff;
+      border-top: 1px solid #d7e3f3;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .note-section h3 {
+      color: #174ea6;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .note-section ul {
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .portal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 20px;
+      }
+
+      .student-box {
+        text-align: left;
+      }
+
+      .container {
+        padding: 0 12px;
+      }
+
+      .toolbar {
+        align-items: flex-start;
+      }
+    }
+    .back-btn{
+    position: fixed;
+    top: 3px;
+    left: 6px;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+
+    background: linear-gradient(135deg, #ff9d2f 0%, #ff6b00 100%);
+    color: #ffffff;
+    text-decoration: none;
+
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    box-shadow:
+        0 8px 18px rgba(255,115,0,.30),
+        inset 0 2px 3px rgba(255,255,255,.35);
+
+    transition: all .25s ease;
+}
+
+.back-btn:hover{
+    transform: translateY(-2px) scale(1.04);
+
+    box-shadow:
+        0 12px 24px rgba(255,115,0,.40),
+        0 0 15px rgba(255,170,0,.25);
+}
+
+.back-btn:active{
+    transform: scale(.96);
+}
+
+/* Hình tròn chứa mũi tên */
+
+.back-icon{
+    width:15px;
+    height:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:#ffffff;
+
+    color:#ff7300;
+
+    font-size:15px;
+    font-weight:900;
+    line-height:1;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 2px 6px rgba(0,0,0,.12);
+}
+
+/* Chữ Back */
+
+.back-btn span:last-child{
+    font-size:15px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.2px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .back-btn{
+        top:2px;
+        left:4px;
+
+        padding:6px 10px;
+        font-size:10px;
+    }
+
+    .back-icon{
+        width:22px;
+        height:22px;
+        font-size:14px;
+    }
+
+    .back-btn span:last-child{
+        font-size:14px;
+    }
+
+}
+.lang-box{
+    height:52px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    border-left:1px solid #e5e7eb;
+}
+
+#languageSelect{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:700;
+    color:#1e293b;
+    cursor:pointer;
+}
+  </style>
+</head>
+
+<body>
+    <a href="dashboard.html" class="back-btn">
+    <span class="back-icon">←</span>
+    <span>Back</span>
+</a>
+</script>
+</button>
+    </div>
+
+    <header class="portal-header">
+      <div class="portal-title">
+        <h1>Academic Portal Dashboard</h1>
+        <p>Weekly Student Timetable Management System</p>
+      </div>
+
+      <div class="student-box">
+        <div class="page">
+
+  <!-- TOPBAR -->
+  <div class="topbar-right">
+
+      <div class="notify-box">
+          <span class="bell">🔔</span>
+          <span class="badge">3</span>
+      </div>
+
+      <div class="lang-box">
+    <select id="languageSelect">
+        <option value="en">EN</option>
+        <option value="vi">VN</option>
+    </select>
+</div>
+
+      <div class="user-box">
+          <div class="avatar"></div>
+
+          <div class="user-info">
+              <div class="name">Admin1</div>
+              <div class="id">HE062026</div>
+          </div>
+      </div>
+
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="field">
+              <label for="year">YEAR</label>
+              <select id="year">
+                <option>2026</option>
+                <option>2025</option>
+                <option>2024</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="week">WEEK</label>
+              <select id="week">
+                <option>13/07 To 19/07</option>
+                <option>20/07 To 26/07</option>
+                <option>27/07 To 02/08</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="legend">
+              <div class="legend-item">
+                <span class="dot green"></span> Attended
+              </div>
+              <div class="legend-item">
+                <span class="dot red"></span> Not yet
+              </div>
+              <div class="legend-item">
+                <span class="dot orange"></span> Materials
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>MON<br>13/07</th>
+                <th>TUE<br>14/07</th>
+                <th>WED<br>15/07</th>
+                <th>THU<br>16/07</th>
+                <th>FRI<br>17/07</th>
+                <th>SAT<br>18/07</th>
+                <th>SUN<br>19/07</th>
+              </tr>
+            </thead>
+
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+
+        <div class="note-section">
+          <h3>More notes / Chú thích thêm:</h3>
+          <ul>
+            <li><strong style="color:#16a34a;">Attended:</strong> Student has attended this activity.</li>
+            <li><strong style="color:#dc2626;">Not yet:</strong> Activity has not been completed yet.</li>
+            <li><strong>-:</strong> No data was given for this time slot.</li>
+          </ul>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+    const schedule = {
+      0: {},
+      1: {},
+      2: {},
+      3: {
+        mon: { code: "MAD101", room: "DE-415", status: "Attended", time: "12:50-15:10", buttons: ["View Materials"] },
+        tue: { code: "JPD113", room: "DE-C404", status: "Attended", time: "12:50-15:10", buttons: ["View Materials", "EduNext"] },
+        wed: { code: "NWC204", room: "DE-313", status: "Attended", time: "12:50-15:10", buttons: ["View Materials"] },
+        thu: { code: "PCP291", room: "DE-311", status: "Attended", time: "12:50-15:10", buttons: ["View Materials", "EduNext"] },
+        fri: { code: "OSG202", room: "DE-312", status: "Attended", time: "12:50-15:10", buttons: ["View Materials", "Meet URL"] }
+      },
+      4: {
+        mon: { code: "NWC204", room: "DE-313", status: "Attended", time: "15:20-17:40", buttons: ["View Materials"] },
+        tue: { code: "PCP291", room: "DE-311", status: "Attended", time: "15:20-17:40", buttons: ["View Materials", "EduNext"] },
+        wed: { code: "OSG202", room: "DE-312", status: "Attended", time: "15:20-17:40", buttons: ["View Materials"] },
+        thu: { code: "MAD101", room: "DE-415", status: "Attended", time: "15:20-17:40", buttons: ["View Materials", "Meet URL"] },
+        fri: { code: "JPD113", room: "DE-C404", status: "Attended", time: "15:20-17:40", buttons: ["View Materials", "Meet URL", "EduNext"] }
+      },
+      5: {},
+      6: {},
+      7: {},
+      8: {},
+      9: {},
+      10: {},
+      11: {},
+      12: {}
+    };
+
+    function createButton(name) {
+      let className = "btn ";
+
+      if (name === "View Materials") className += "btn-material";
+      if (name === "EduNext") className += "btn-edunext";
+      if (name === "Meet URL") className += "btn-meet";
+
+      return `<button class="${className}">${name}</button>`;
+    }
+
+    function createCourseCard(course) {
+      const statusClass = course.status === "Attended" ? "attended" : "not-yet";
+
+      return `
+        <div class="course-card">
+          <div class="course-top">
+            <div class="course-code">${course.code}</div>
+          </div>
+
+          <div class="room">at ${course.room}</div>
+
+          <div>
+            <span class="status ${statusClass}">${course.status}</span>
+            <span class="time">${course.time}</span>
+          </div>
+
+          <div class="buttons">
+            ${course.buttons.map(createButton).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    const tbody = document.getElementById("schedule-body");
+
+    for (let slot = 0; slot <= 12; slot++) {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `<th>Slot ${slot}</th>`;
+
+      days.forEach(day => {
+        const td = document.createElement("td");
+        const course = schedule[slot][day];
+
+        if (course) {
+          td.innerHTML = createCourseCard(course);
+        } else {
+          td.classList.add("empty");
+          td.innerHTML = "-";
+        }
+
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    }
+  </script>
+</body>
+</html>
+

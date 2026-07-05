@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Service Portal - Academic Administration</title>
+  <style>
+    :root {
+      --orange: #F37021;
+      --orange-2: #ff8a3d;
+      --dark-blue: #0A1931;
+      --navy: #07152b;
+      --blue: #1f5eff;
+      --text: #13233f;
+      --muted: #68758f;
+      --line: #e7edf6;
+      --bg: #f6f8fc;
+      --card: rgba(255, 255, 255, 0.86);
+      --glass: rgba(255, 255, 255, 0.72);
+      --shadow: 0 18px 45px rgba(10, 25, 49, 0.08);
+      --shadow-soft: 0 10px 25px rgba(10, 25, 49, 0.06);
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 28% 5%, rgba(243, 112, 33, 0.12), transparent 30%),
+        radial-gradient(circle at 82% 4%, rgba(31, 94, 255, 0.12), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #f5f8ff 42%, #fff8f3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      color: white;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(243, 112, 33, 0.28), transparent 26%),
+        linear-gradient(180deg, #09244b 0%, #061224 100%);
+      overflow: hidden;
+    }
+
+    .sidebar::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      left: -70px;
+      bottom: -80px;
+      background: radial-gradient(circle, rgba(243,112,33,.22), transparent 65%);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-mark {
+      display: grid;
+      grid-template-columns: repeat(3, 24px);
+      gap: 3px;
+    }
+
+    .logo-mark span {
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: white;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .logo-mark span:nth-child(1) { background: #f37021; }
+    .logo-mark span:nth-child(2) { background: #10a1df; }
+    .logo-mark span:nth-child(3) { background: #21a468; }
+
+    .brand-title {
+      line-height: 1.1;
+    }
+
+    .brand-title strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: .5px;
+      color: #ff8b37;
+    }
+
+    .brand-title small {
+      color: rgba(255,255,255,.68);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .sidebar-label {
+      font-size: 11px;
+      color: rgba(255,255,255,.58);
+      font-weight: 800;
+      letter-spacing: .08em;
+      margin: 0 0 12px 8px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      color: rgba(255,255,255,.82);
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: white;
+      background: rgba(255,255,255,.1);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+    }
+
+    .nav-item.active {
+      color: #ff8b37;
+      background: rgba(243,112,33,.14);
+      box-shadow: inset 0 0 0 1px rgba(243,112,33,.28);
+    }
+
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.1);
+      font-size: 13px;
+    }
+
+    .help-card {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 150px;
+      z-index: 2;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px rgba(0,0,0,.18);
+    }
+
+    .help-card h4 {
+      margin: 0 0 5px;
+      font-size: 15px;
+    }
+
+    .help-card p {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.72);
+      line-height: 1.45;
+    }
+
+    .support-btn {
+      border: 0;
+      width: 100%;
+      color: white;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--orange), #ff8a3d);
+      box-shadow: 0 14px 24px rgba(243,112,33,.32);
+    }
+
+    .campus-art {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 22px;
+      height: 96px;
+      z-index: 2;
+      opacity: .95;
+    }
+
+    .campus-base {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      bottom: 0;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, rgba(243,112,33,.8), rgba(34,93,178,.65));
+      filter: blur(.2px);
+    }
+
+    .building {
+      position: absolute;
+      bottom: 17px;
+      width: 66px;
+      height: 62px;
+      left: 74px;
+      border-radius: 16px 16px 4px 4px;
+      background: linear-gradient(180deg, #1e69c7, #0b356e);
+      box-shadow: 0 -8px 0 rgba(243,112,33,.8) inset;
+    }
+
+    .building::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: #ffd6ad;
+      box-shadow: 18px 0 #ffd6ad, 36px 0 #ffd6ad, 0 18px #ffd6ad, 18px 18px #ffd6ad, 36px 18px #ffd6ad;
+    }
+
+    .main {
+      min-width: 0;
+      position: relative;
+    }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      background: rgba(255,255,255,.72);
+      border-bottom: 1px solid rgba(218,226,239,.72);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top-left,
+    .top-menu,
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      width: 17px;
+      height: 2px;
+      background: var(--dark-blue);
+      border-radius: 999px;
+      display: block;
+      content: "";
+    }
+
+    .hamburger span::before {
+      transform: translateY(-6px);
+    }
+
+    .hamburger span::after {
+      transform: translateY(4px);
+    }
+
+    .top-link {
+      font-weight: 800;
+      color: var(--dark-blue);
+      padding: 27px 0 24px;
+      border-bottom: 3px solid transparent;
+      font-size: 14px;
+    }
+
+    .top-link.active {
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .notify {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      position: relative;
+    }
+
+    .notify::after {
+      content: "3";
+      position: absolute;
+      right: -3px;
+      top: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+    @keyframes badgePulse{
+    0%,50%,100%{
+        transform: scale(1);
+    }
+    57%{
+        transform: scale(1.4);
+    }
+    67%{
+        transform: scale(1);
+    }
+}
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 35%, #fed3b5 0 23%, transparent 24%),
+        radial-gradient(circle at 50% 100%, #224b84 0 42%, transparent 43%),
+        linear-gradient(135deg, #eaf0ff, #fff4ed);
+      box-shadow: 0 8px 18px rgba(10,25,49,.1);
+      border: 3px solid white;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin: 0;
+    }
+
+    .user-id {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 1px 0 0;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 30px 42px 34px;
+      position: relative;
+      max-width: 1720px;
+      margin: 0 auto;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 999px;
+      opacity: .68;
+      filter: blur(.1px);
+      pointer-events: none;
+    }
+
+    .shape.one {
+      width: 220px;
+      height: 220px;
+      top: 86px;
+      right: 360px;
+      background: radial-gradient(circle, rgba(31,94,255,.13), transparent 70%);
+    }
+
+    .shape.two {
+      width: 160px;
+      height: 160px;
+      left: 40%;
+      bottom: 110px;
+      background: radial-gradient(circle, rgba(243,112,33,.12), transparent 70%);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 28px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb strong {
+      color: var(--orange);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--dark-blue);
+      font-size: clamp(28px, 2.35vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h2 {
+      margin: 8px 0 8px;
+      color: var(--orange);
+      font-size: clamp(20px, 1.42vw, 28px);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .hero-ill {
+      height: 126px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(243,112,33,.18), transparent 26%),
+        linear-gradient(135deg, rgba(237,244,255,.84), rgba(255,255,255,.4));
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-ill {
+      width: 88px;
+      height: 108px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 16px 35px rgba(10,25,49,.12);
+      transform: rotate(4deg);
+      position: relative;
+      border: 1px solid #dde6f4;
+    }
+
+    .doc-ill::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 24px;
+      height: 8px;
+      border-radius: 8px;
+      background: #b9c8ff;
+      box-shadow: 0 18px #dfe7ff, 0 36px #dfe7ff;
+    }
+
+    .cap {
+      position: absolute;
+      bottom: 26px;
+      left: 52px;
+      width: 88px;
+      height: 28px;
+      background: var(--dark-blue);
+      clip-path: polygon(50% 0, 100% 42%, 50% 84%, 0 42%);
+      filter: drop-shadow(0 10px 16px rgba(10,25,49,.18));
+    }
+
+    .pencil {
+      position: absolute;
+      right: 70px;
+      top: 18px;
+      width: 12px;
+      height: 90px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffb07a, var(--orange));
+      transform: rotate(7deg);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .notice-card,
+    .balance-card,
+    .form-card,
+    .side-card,
+    .footer {
+      background: var(--card);
+      border: 1px solid rgba(224, 231, 242, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .notice-card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 18px 20px;
+      border-color: rgba(243,112,33,.28);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,247,240,.7));
+    }
+
+    .warning {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      background: rgba(243,112,33,.12);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .notice-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #36445d;
+      font-size: 13.5px;
+      line-height: 1.68;
+      font-weight: 600;
+    }
+
+    .notice-card b {
+      color: var(--dark-blue);
+    }
+
+    .balance-card {
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .balance-card::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      bottom: -20px;
+      width: 120px;
+      height: 90px;
+      border-radius: 25px;
+      background: rgba(31,94,255,.08);
+      box-shadow: inset 0 0 0 1px rgba(31,94,255,.05);
+    }
+
+    .balance-label {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .balance-value {
+      margin-top: 8px;
+      color: var(--orange);
+      font-weight: 950;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .form-card {
+      padding: 24px;
+    }
+
+    .card-title {
+      margin: 0 0 20px;
+      color: var(--dark-blue);
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: var(--dark-blue);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .select-input,
+    textarea {
+      width: 100%;
+      border: 1px solid #dce5f3;
+      border-radius: 14px;
+      background: rgba(255,255,255,.86);
+      color: var(--text);
+      outline: none;
+      transition: .2s ease;
+      box-shadow: 0 8px 20px rgba(10,25,49,.03);
+    }
+
+    .select-input {
+      height: 48px;
+      padding: 0 52px 0 18px;
+      font-weight: 700;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 126px;
+      padding: 16px 18px;
+      font-weight: 650;
+      line-height: 1.55;
+    }
+
+    .select-input:focus,
+    textarea:focus {
+      border-color: rgba(243,112,33,.65);
+      box-shadow: 0 0 0 5px rgba(243,112,33,.08);
+    }
+
+    .input-actions {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .suggest-label {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      margin: 8px 0 8px;
+    }
+
+    .suggestions {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .chip {
+      min-height: 44px;
+      border: 1px solid #dde5f2;
+      background: rgba(255,255,255,.72);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 850;
+      color: #34425d;
+      transition: .18s ease;
+    }
+
+    .chip:hover,
+    .chip.active {
+      transform: translateY(-1px);
+      border-color: rgba(243,112,33,.42);
+      background: #fff8f3;
+      color: var(--dark-blue);
+    }
+
+    .chip-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #edf4ff;
+      font-size: 14px;
+    }
+
+    .hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .validation {
+      min-height: 18px;
+      color: #d24f11;
+    }
+
+    .counter {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .dropzone {
+      border: 1.5px dashed #b9c9e6;
+      border-radius: 17px;
+      min-height: 104px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.78), rgba(245,249,255,.72));
+      cursor: pointer;
+      transition: .2s ease;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--orange);
+      background: rgba(255,247,240,.86);
+      transform: scale(1.003);
+    }
+
+    .upload-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: var(--blue);
+      background: rgba(31,94,255,.1);
+      font-size: 24px;
+    }
+
+    .dropzone strong {
+      color: var(--dark-blue);
+    }
+
+    .dropzone span {
+      color: var(--blue);
+      font-weight: 850;
+    }
+
+    .dropzone small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .file-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 90px minmax(170px, 330px) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid #dce5f3;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .file-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      min-width: 0;
+    }
+
+    .file-name span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #19a974;
+      background: rgba(25,169,116,.1);
+    }
+
+    .file-size {
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      flex: 1;
+      border-radius: 999px;
+      background: #eaf0f6;
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #20bf55, #01ba76);
+      transition: width .5s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      font-weight: 850;
+      color: #158452;
+      white-space: nowrap;
+    }
+
+    .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .remove {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .upload-bottom {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .formats {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .outline-btn,
+    .draft-btn,
+    .submit-btn {
+      border: 0;
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 0 20px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .outline-btn,
+    .draft-btn {
+      background: rgba(255,255,255,.84);
+      color: var(--dark-blue);
+      border: 1px solid #dce5f3;
+      box-shadow: 0 8px 18px rgba(10,25,49,.04);
+    }
+
+    .outline-btn:hover,
+    .draft-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(31,94,255,.28);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .draft-btn {
+      min-width: 170px;
+    }
+
+    .submit-btn {
+      min-width: 250px;
+      color: white;
+      background: linear-gradient(135deg, var(--orange), #ff842e);
+      box-shadow: 0 16px 28px rgba(243,112,33,.28);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(243,112,33,.35);
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .sidebar-right {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-card {
+      padding: 20px;
+    }
+
+    .side-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--dark-blue);
+      font-size: 17px;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    .view-all {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .quick-list,
+    .history-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .quick-item,
+    .history-item {
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .quick-icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--blue);
+      background: rgba(31,94,255,.08);
+    }
+
+    .quick-item span,
+    .history-item strong {
+      font-size: 13.5px;
+      font-weight: 850;
+      color: #273650;
+    }
+
+    .history-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+      font-size: 11.5px;
+    }
+
+    .status-badge {
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .approved { color: #12824d; background: rgba(34,197,94,.12); }
+    .review { color: #c35b00; background: rgba(243,112,33,.13); }
+    .resolved, .submitted { color: #1e5eff; background: rgba(31,94,255,.1); }
+
+    .tracker {
+      display: grid;
+      gap: 0;
+      position: relative;
+      padding-left: 5px;
+    }
+
+    .tracker::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 22px;
+      left: 17px;
+      width: 2px;
+      background: #e3eaf5;
+    }
+
+    .track-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      padding-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .track-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .track-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #edf2f8;
+      color: #5e6b82;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .track-step.active .track-num {
+      color: white;
+      background: var(--orange);
+      box-shadow: 0 8px 18px rgba(243,112,33,.35);
+    }
+
+    .track-content strong {
+      display: block;
+      color: var(--dark-blue);
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
+    .track-content small {
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: minmax(230px, 1.2fr) 1fr 1fr .8fr .8fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .footer-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: var(--blue);
+      background: rgba(31,94,255,.1);
+      font-size: 23px;
+    }
+
+    .footer h4 {
+      margin: 0 0 4px;
+      color: var(--dark-blue);
+      font-size: 16px;
+      font-weight: 950;
+    }
+
+    .footer p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .contact-line {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .contact-line .quick-icon {
+      flex: 0 0 auto;
+    }
+
+    .contact-line strong {
+      display: block;
+      color: var(--dark-blue);
+      font-size: 13px;
+    }
+
+    .contact-line a,
+    .contact-line b {
+      color: #115cef;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .footer-links,
+    .copyright {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .copyright {
+      text-align: right;
+    }
+
+    .toast {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: var(--dark-blue);
+      color: white;
+      box-shadow: 0 20px 45px rgba(10,25,49,.2);
+      font-weight: 850;
+      transform: translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1280px) {
+      .app {
+        grid-template-columns: 88px minmax(0, 1fr);
+      }
+
+      .brand-title,
+      .sidebar-label,
+      .nav-item span:not(.nav-icon),
+      .help-card,
+      .campus-art {
+        display: none;
+      }
+
+      .sidebar {
+        padding: 24px 14px;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .logo-mark {
+        transform: scale(.82);
+      }
+
+      .nav-item {
+        justify-content: center;
+        padding: 14px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-right {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .top-menu {
+        display: none;
+      }
+
+      .content {
+        padding: 22px 16px;
+      }
+
+      .hero,
+      .summary-row,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-ill {
+        order: -1;
+        height: 110px;
+      }
+
+      .suggestions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .file-row {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .draft-btn,
+      .submit-btn {
+        width: 100%;
+      }
+
+      .sidebar-right {
+        grid-template-columns: 1fr;
+      }
+
+      .copyright {
+        text-align: left;
+      }
+    }
+    .back-btn{
+    position: fixed;
+    top: 3px;
+    left: 6px;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+
+    background: linear-gradient(135deg, #ff9d2f 0%, #ff6b00 100%);
+    color: #ffffff;
+    text-decoration: none;
+
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    box-shadow:
+        0 8px 18px rgba(255,115,0,.30),
+        inset 0 2px 3px rgba(255,255,255,.35);
+
+    transition: all .25s ease;
+}
+
+.back-btn:hover{
+    transform: translateY(-2px) scale(1.04);
+
+    box-shadow:
+        0 12px 24px rgba(255,115,0,.40),
+        0 0 15px rgba(255,170,0,.25);
+}
+
+.back-btn:active{
+    transform: scale(.96);
+}
+
+/* Hình tròn chứa mũi tên */
+
+.back-icon{
+    width:15px;
+    height:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:#ffffff;
+
+    color:#ff7300;
+
+    font-size:15px;
+    font-weight:900;
+    line-height:1;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 2px 6px rgba(0,0,0,.12);
+}
+
+/* Chữ Back */
+
+.back-btn span:last-child{
+    font-size:15px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.2px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .back-btn{
+        top:2px;
+        left:4px;
+
+        padding:6px 10px;
+        font-size:10px;
+    }
+
+    .back-icon{
+        width:22px;
+        height:22px;
+        font-size:14px;
+    }
+
+    .back-btn span:last-child{
+        font-size:14px;
+    }
+
+}
+#arrow{
+    display:inline-block;
+    transition:0.25s;
+}
+
+#arrow.open{
+    transform:rotate(180deg);
+}
+.lang-box{
+    height:52px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    border-left:1px solid #e5e7eb;
+}
+
+#languageSelect{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:700;
+    color:#1e293b;
+    cursor:pointer;
+}
+.select-input{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.notify-box{
+     position:relative;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.bell{
+    font-size:20px;
+    display:inline-block;
+    transform-origin:50% 0%;   /* điểm xoay ở đầu chuông */
+    animation:bellRing 2s ease-in-out infinite;
+}
+@keyframes bellRing{
+    0%,50%,100%{
+        transform:rotate(0deg);
+    }
+
+    55%{
+        transform:rotate(20deg);
+    }
+
+    60%{
+        transform:rotate(-20deg);
+    }
+
+    65%{
+        transform:rotate(16deg);
+    }
+
+    70%{
+        transform:rotate(-16deg);
+    }
+
+    75%{
+        transform:rotate(10deg);
+    }
+
+    80%{
+        transform:rotate(-10deg);
+    }
+
+    85%{
+        transform:rotate(5deg);
+    }
+
+    90%{
+        transform:rotate(0deg);
+    }
+}
+
+  </style>
+</head>
+
+<body>
+  <a href="dashboard.html" class="back-btn">
+    <span class="back-icon">←</span>
+    <span>Back</span>
+</a>
+</script>
+</button>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-mark" aria-label="FPT inspired logo">
+          <span>ラ</span><span>イ</span><span>ト</span>
+        </div>
+        <div class="brand-title">
+          <strong>ライト UNIVERSITY</strong>
+          <small>Student Service Portal</small>
+        </div>
+      </div>
+
+      <p class="sidebar-label">Student Portal</p>
+
+      <nav class="nav-list">
+        <a class="nav-item" href="#"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">👤</span><span>My Profile</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">▣</span><span>Study Plan</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">□</span><span>Academic Records</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">₫</span><span>Tuition & Fees</span></a>
+        <a class="nav-item active" href="#"><span class="nav-icon">◆</span><span>Services</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">✉</span><span>Requests</span></a>
+        <a class="nav-item" href="#"><span class="nav-icon">📣</span><span>Announcements</span></a>
+      </nav>
+
+      <div class="help-card">
+        <h4>🎧 Need Help?</h4>
+        <p>Contact Student Service for support with academic procedures.</p>
+        <button class="support-btn" type="button">Contact Support</button>
+      </div>
+
+      <div class="campus-art" aria-hidden="true">
+        <div class="building"></div>
+        <div class="campus-base"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="hamburger" type="button" aria-label="Open menu"><span></span></button>
+          <nav class="top-menu">
+            <a class="top-link" href="#">Dashboard</a>
+            <a class="top-link active" href="#">Services⌄</a>
+            <a class="top-link" href="#">Academic⌄</a>
+            <a class="top-link" href="#">Finance⌄</a>
+            <a class="top-link" href="#">Support⌄</a>
+          </nav>
+        </div>
+
+        <div class="top-right">
+          <div class="notify" aria-label="Notifications">
+    <span class="bell">🔔</span>
+</div>
+          <div class="lang-box">
+    <select id="languageSelect">
+        <option value="en">EN</option>
+        <option value="vi">VN</option>
+    </select>
+</div>
+          <div class="user-box">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <p class="user-name">Admin1</p>
+              <p class="user-id">HE062026</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="shape one"></div>
+        <div class="shape two"></div>
+
+        <div class="grid">
+          <section>
+            <div class="breadcrumb">Services &nbsp;›&nbsp; <strong>Academic Administration</strong></div>
+
+            <div class="hero">
+              <div>
+                <h1>Submit Your Application</h1>
+                <h2>Gửi đơn cho Phòng Quản lý Đào tạo</h2>
+                <p>Please submit your application to the Student Services Office. We will process and respond to your request as soon as possible.</p>
+              </div>
+
+              <div class="hero-ill" aria-hidden="true">
+                <div class="cap"></div>
+                <div class="doc-ill"></div>
+                <div class="pencil"></div>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <div class="notice-card">
+                <div class="warning">!</div>
+                <ul>
+                  <li><b>Response time:</b> Within Nx48h, excluding weekends and holidays.</li>
+                  <li><b>Anti-spam regulation:</b> Only 1 application per content within Nx48h.</li>
+                  <li>Please check carefully before submitting. Duplicate submissions may affect processing time.</li>
+                </ul>
+              </div>
+
+              <div class="balance-card">
+    <div class="balance-label">Account Balance ⓘ</div>
+    <div class="balance-value" id="applicationFee">0 VND</div>
+             </div>
+            </div>
+
+            <form class="form-card" id="applicationForm" novalidate>
+              <h3 class="card-title">Application Form</h3>
+
+              <div class="field">
+                <label class="label" for="applicationType">1. Application Type <span class="required">*</span></label>
+
+                <div class="input-wrap">
+                  <select class="select-input" id="applicationType">
+
+    <option value="">Search and select application type...</option>
+
+    <option value="Change Major">Change Major</option>
+
+    <option value="Certificate Request">Certificate Request</option>
+
+    <option value="Academic Information Update">Academic Information Update</option>
+
+    <option value="Study Plan Adjustment">Study Plan Adjustment</option>
+
+    <option value="Other Request">Other Request</option>
+
+    <option value="Tuition Confirmation">Tuition Confirmation</option>
+
+    <option value="Course Withdrawal">Course Withdrawal</option>
+
+</select>
+                  <div class="input-actions">
+                       <span>⌕</span>
+                       <span id="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="suggest-label">Smart category suggestions</div>
+                <div class="suggestions" id="suggestions">
+                  <button type="button" class="chip" data-type="Transcript Request">
+                    <span class="chip-icon">💼</span> Transcript Request
+                  </button>
+                  <button type="button" class="chip" data-type="Certificate Request">
+                    <span class="chip-icon">📑</span> Certificate Request
+                  </button>
+                  <button type="button" class="chip" data-type="Academic Information Update">
+                    <span class="chip-icon">🎓</span> Academic Information
+                  </button>
+                  <button type="button" class="chip" data-type="Study Plan Adjustment">
+                    <span class="chip-icon">🗂</span> Study Plan Adjustment
+                  </button>
+                  <button type="button" class="chip" data-type="Other Request">
+                    <span class="chip-icon">•••</span> Other Request
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="reason">2. Reason / Content <span class="required">*</span></label>
+                <textarea id="reason" maxlength="2000" placeholder="Please clearly state the reason and details of your request..."></textarea>
+
+                <div class="hint-row">
+                  <span class="validation" id="reasonValidation">Please provide detailed and accurate information for faster processing.</span>
+                  <span class="counter"><span id="counter">0</span> / 2000</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label">3. Attach Files <span style="color:var(--muted);font-weight:800;">(if any)</span></div>
+
+                <label class="dropzone" id="dropzone" for="fileInput">
+                  <input id="fileInput" type="file" hidden accept=".xlsx,.pdf,.docx,.doc,.xls,.jpg,.png,.zip" />
+                  <div>
+                    <div class="upload-icon">☁</div>
+                    <strong>Drag & drop files here or <span>click to browse</span></strong>
+                    <small>Maximum file size: 20MB per file</small>
+                  </div>
+                </label>
+
+                <div class="file-row" id="fileRow">
+                  <div class="file-name">
+                    <span class="file-icon">▤</span>
+                    <span id="fileName">Application_Form_Template.xlsx</span>
+                  </div>
+                  <div class="file-size" id="fileSize">12.4 KB</div>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><span id="progressBar"></span></div>
+                    <span class="progress-text" id="progressText">Ready</span>
+                  </div>
+                  <div class="file-actions">
+                    <span id="checkIcon">✓</span>
+                    <button type="button" class="remove" id="removeFile" aria-label="Remove file">×</button>
+                  </div>
+                </div>
+
+                <div class="upload-bottom">
+                  <div class="formats">Supported formats: xlsx, pdf, docx, doc, xls, jpg, png, zip. Max 20MB per file.</div>
+                  <button type="button" class="outline-btn">⇩ Download Template</button>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="draft-btn" id="saveDraft">♡ Save Draft</button>
+                <button type="submit" class="submit-btn" id="submitBtn">➤ Submit Application</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="sidebar-right">
+            <section class="side-card">
+              <h3 class="side-title">Quick Links</h3>
+              <div class="quick-list">
+                <a href="#" class="quick-item"><span class="quick-icon">⇩</span><span>Download Application Template</span></a>
+                <a href="#" class="quick-item"><span class="quick-icon">☰</span><span>Academic Regulations</span></a>
+                <a href="#" class="quick-item"><span class="quick-icon">?</span><span>Processing Guide</span></a>
+                <a href="#" class="quick-item"><span class="quick-icon">☎</span><span>Contact Academic Admin</span></a>
+              </div>
+            </section>
+
+            <section class="side-card">
+              <h3 class="side-title">Application History <a href="#" class="view-all">View all</a></h3>
+              <div class="history-list">
+                <div class="history-item">
+                  <span class="quick-icon">📄</span>
+                  <div><strong>Transcript Request</strong><small>#APP-2024-0512 · 12 May 2024</small></div>
+                  <span class="status-badge approved">Approved</span>
+                </div>
+                <div class="history-item">
+                  <span class="quick-icon">📑</span>
+                  <div><strong>Certificate Request</strong><small>#APP-2024-0418 · 18 Apr 2024</small></div>
+                  <span class="status-badge review">In Review</span>
+                </div>
+                <div class="history-item">
+                  <span class="quick-icon">🗂</span>
+                  <div><strong>Study Plan Adjustment</strong><small>#APP-2024-0330 · 30 Mar 2024</small></div>
+                  <span class="status-badge resolved">Resolved</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="side-card">
+              <h3 class="side-title">Processing Status</h3>
+              <div class="tracker">
+                <div class="track-step active">
+                  <div class="track-num">1</div>
+                  <div class="track-content"><strong>Draft</strong><small>Save your application draft</small></div>
+                </div>
+                <div class="track-step">
+                  <div class="track-num">2</div>
+                  <div class="track-content"><strong>Submitted</strong><small>Application has been submitted</small></div>
+                </div>
+                <div class="track-step">
+                  <div class="track-num">3</div>
+                  <div class="track-content"><strong>In Review</strong><small>Our team is reviewing your request</small></div>
+                </div>
+                <div class="track-step">
+                  <div class="track-num">4</div>
+                  <div class="track-content"><strong>Approved / Resolved</strong><small>Application completed</small></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="side-card">
+              <h3 class="side-title">Recent Requests <a href="#" class="view-all">View all</a></h3>
+              <div class="history-item">
+                <span class="quick-icon">🎓</span>
+                <div><strong>Academic Information Update</strong><small>#APP-2024-0520 · 20 May 2024</small></div>
+                <span class="status-badge submitted">Submitted</span>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-title">
+            <div class="footer-icon">👥</div>
+            <div>
+              <h4>Student Service Center</h4>
+              <p>We are committed to providing the best support for your academic journey.</p>
+            </div>
+          </div>
+
+          <div class="contact-line">
+            <span class="quick-icon">✉</span>
+            <div>
+              <strong>Email Support</strong>
+              <a href="mailto:dichvuchamsocsinhvien＠ライト。edu.vn">dichvuchamsocsinhvien＠ライト。edu.vn</a>
+            </div>
+          </div>
+
+          <div class="contact-line">
+            <span class="quick-icon">☎</span>
+            <div>
+              <strong>Hotline</strong>
+              <b>(0987 889 774)</b>
+              <p>Mon - Fri: 8:00 AM - 5:00 PM</p>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Help Center</a>
+          </div>
+
+          <div class="copyright">
+            <span>© 2026 ライト University</span>
+            <span>Powered by ライト Education</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Saved successfully.</div>
+
+  <script>
+    const typeInput = document.getElementById("applicationType");
+    const chips = document.querySelectorAll(".chip");
+    const reason = document.getElementById("reason");
+    const counter = document.getElementById("counter");
+    const validation = document.getElementById("reasonValidation");
+    const form = document.getElementById("applicationForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const toast = document.getElementById("toast");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileRow = document.getElementById("fileRow");
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const removeFile = document.getElementById("removeFile");
+    const saveDraft = document.getElementById("saveDraft");
+    const applicationFee = document.getElementById("applicationFee");
+    const arrow = document.getElementById("arrow");
+
+typeInput.addEventListener("mousedown", () => {
+    arrow.classList.add("open");
+});
+
+typeInput.addEventListener("blur", () => {
+    arrow.classList.remove("open");
+});
+
+typeInput.addEventListener("change", () => {
+    arrow.classList.remove("open");
+});
+    const applicationConfig = {
+    "Change Major": { fee: 20000 },
+    "Certificate Request": { fee: 40000 },
+    "Academic Information Update": { fee: 50000 },
+    "Study Plan Adjustment": { fee: 30000 },
+    "Other Request": { fee: 20000 },
+    "Tuition Confirmation": { fee: 20000 },
+    "Course Withdrawal": { fee: 50000 }
+};
+function formatVND(value) {
+    return value.toLocaleString("vi-VN") + " VND";
+}
+
+function updateApplicationFee(amount) {
+    applicationFee.textContent = formatVND(amount);
+}
+
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    };
+
+    const formatBytes = (bytes) => {
+      if (!bytes) return "0 KB";
+      const sizes = ["Bytes", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return `${(bytes / Math.pow(1024, i)).toFixed(i ? 1 : 0)} ${sizes[i]}`;
+    };
+
+    const updateValidation = () => {
+      const length = reason.value.trim().length;
+      counter.textContent = reason.value.length;
+
+      if (length === 0) {
+        validation.textContent = "Please provide detailed and accurate information for faster processing.";
+        validation.style.color = "#68758f";
+        return false;
+      }
+
+      if (length < 20) {
+        validation.textContent = "Content is too short. Please add more details.";
+        validation.style.color = "#d24f11";
+        return false;
+      }
+
+      validation.textContent = "Looks good. Your content is clear enough to submit.";
+      validation.style.color = "#158452";
+      return true;
+    };
+
+    chips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    chips.forEach((item) => item.classList.remove("active"));
+    chip.classList.add("active");
+
+    typeInput.value = chip.dataset.type;
+
+    // Kích hoạt sự kiện change
+    typeInput.dispatchEvent(new Event("change"));
+
+    typeInput.focus();
+  });
+});
+
+    typeInput.addEventListener("change", () => {
+
+    chips.forEach((chip) => {
+        chip.classList.toggle(
+            "active",
+            chip.dataset.type === typeInput.value
+        );
+    });
+
+    const config = applicationConfig[typeInput.value];
+
+    if (config) {
+        updateApplicationFee(config.fee);
+    }
+
+});
+
+    reason.addEventListener("input", updateValidation);
+
+    const fakeUpload = () => {
+      progressBar.style.width = "0%";
+      progressText.textContent = "Uploading...";
+      let progress = 0;
+
+      const timer = setInterval(() => {
+        progress += 18;
+        progressBar.style.width = Math.min(progress, 100) + "%";
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          progressText.textContent = "Upload complete";
+          showToast("File uploaded successfully.");
+        }
+      }, 160);
+    };
+
+    const handleFile = (file) => {
+      if (!file) return;
+
+      const allowed = ["xlsx", "pdf", "docx", "doc", "xls", "jpg", "png", "zip"];
+      const ext = file.name.split(".").pop().toLowerCase();
+
+      if (!allowed.includes(ext)) {
+        showToast("Unsupported file format.");
+        return;
+      }
+
+      if (file.size > 20 * 1024 * 1024) {
+        showToast("File size must be less than 20MB.");
+        return;
+      }
+
+      fileRow.style.display = "grid";
+      fileName.textContent = file.name;
+      fileSize.textContent = formatBytes(file.size);
+      fakeUpload();
+    };
+
+    fileInput.addEventListener("change", (event) => {
+      handleFile(event.target.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      dropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      dropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (event) => {
+      const file = event.dataTransfer.files[0];
+      handleFile(file);
+    });
+
+    removeFile.addEventListener("click", () => {
+      fileRow.style.display = "none";
+      fileInput.value = "";
+      progressBar.style.width = "0%";
+      progressText.textContent = "Ready";
+      showToast("File removed.");
+    });
+
+    saveDraft.addEventListener("click", () => {
+      showToast("Draft saved successfully.");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const isTypeValid = typeInput.value.trim().length > 0;
+      const isReasonValid = updateValidation();
+
+      if (!isTypeValid) {
+        showToast("Please choose an application type.");
+        typeInput.focus();
+        return;
+      }
+
+      if (!isReasonValid) {
+        showToast("Please complete the reason/content field.");
+        reason.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      setTimeout(() => {
+        showToast("Application submitted successfully.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "➤ Submit Application";
+      }, 900);
+    });
+
+    window.addEventListener("load", () => {
+      progressBar.style.width = "100%";
+      progressText.textContent = "Upload complete";
+      updateValidation();
+    });
+  
+  </script>
+</body>
+</html>
+
